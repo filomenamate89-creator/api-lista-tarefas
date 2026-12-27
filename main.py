@@ -85,7 +85,7 @@ def atualizar_tarefa(tarefa_id: int, tarefa: TarefaAtualizar):
             status_code=400, detail="Envia pelo menos um campo para atualizar"
         )
 
-    for campo in ("titulo:", "concluida"):
+    for campo in ("titulo", "concluida"):
         if campo in dados and dados[campo] is None:
             raise HTTPException(
                 status_code=422, detail=f"O campo '{campo}' não pode ser nulo"
